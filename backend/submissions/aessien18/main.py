@@ -28,10 +28,10 @@ def read_root():
 # ASSIGNMENT 3: Create a POST endpoint that accepts a JSON payload containing a new member's name and email address. Validate the input data and return a success message if the member is created successfully, or an error message if the input data is invalid.
 
 
-@app.post("/new_member")
+@app.post("/new_member", status_code=201)
 def create_new_member(member: New_Member):
     if not member.name.strip() or not member.email.strip():
         raise HTTPException(
             status_code=400, detail="Name and email are required fields.")
 
-    return {"status_code": 201, "message": f"New member {member.name} with email {member.email} has been created successfully."}
+    return {"message": f"New member {member.name} with email {member.email} has been created successfully."}
